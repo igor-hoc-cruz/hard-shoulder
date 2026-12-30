@@ -1449,5 +1449,5 @@ const City = (() => {
     for (let i = 0; i < extras.length; i++) { const e = extras[i]; e.m.visible = Math.hypot(e.x - cx, e.z - cz) - e.r < Q.far * 1.7; }
   }
 
-  return { build, update, setQuality, smash, restore, sun, sunDir, fogColor, shade, get stats() { return stats; } };
+  return { build, update, setQuality, relight: buildSky, smash, restore, sun, sunDir, fogColor, shade, get stats() { return stats; } };
 })();

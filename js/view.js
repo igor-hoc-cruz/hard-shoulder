@@ -205,6 +205,7 @@ const View = (() => {
     post = new THREE.ShaderMaterial(Object.assign(PASS, { depthTest: false, depthWrite: false })); postScene = new THREE.Scene(); postCam = new THREE.Camera(); const tri = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), post); tri.frustumCulled = false; postScene.add(tri);
     W.size(); addEventListener('resize', W.size);
     City.build(scene, renderer, G.settings.quality);
+    canvas.addEventListener('webglcontextrestored', () => { City.relight(); W.size(); });   // sleep or a driver restart empties the graphics memory; the sky light is drawn only once, so draw it again
     for (const id in TRAFFIC) { const s = batches[id] = CarModels.instanced(id, 70); s.frustumCulled = false; s.count = 0; scene.add(s); }
     Fx.init(scene, cam);
     warm();
